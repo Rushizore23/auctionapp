@@ -1,0 +1,723 @@
+:root {
+    --bg:#eef2f3;
+    --card:#fff;
+    --text:#333;
+    --progress-bg:#e2e8f0;
+    --progress-fill:#2563eb;
+}
+
+body.dark {
+    --bg:#0f172a;
+    --card:#1e293b;
+    --text:#ffffff;
+    --progress-bg:#334155;
+    --progress-fill:#3b82f6;
+}
+
+* {
+    box-sizing:border-box;
+    transition:.3s;
+}
+
+body {
+    margin:0;
+    font-family:Poppins;
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* HEADER */
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    color:#fff;
+    padding:15px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.app-header::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+        url("header-bg.jpg") center/cover no-repeat;
+    z-index:0;
+}
+
+.app-header > * {
+    position:relative;
+    z-index:1;
+}
+
+.header-left {
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.logo {
+    height:70px;
+}
+
+/* ✅ AUCTION TITLE BAR (BELOW HEADER) */
+.auction-title-bar {
+    background: var(--card);
+    color: var(--text);
+    text-align: center;
+    font-weight: 700;
+    font-size: 18px;
+    padding: 14px 10px;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+/* MENU */
+.menu-wrapper {
+    position: relative;
+}
+
+.menu-btn {
+    background:#334155;
+    border:none;
+    color:#fff;
+    font-size:20px;
+    padding:8px 12px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* OVERLAY */
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 999;
+    transition: 0.25s ease;
+}
+
+.menu-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* RIGHT SLIDE DRAWER MENU */
+.menu-dropdown {
+    position: fixed;
+    top: 0;
+    right: 0;
+
+    height: 100vh;
+    width: 360px;
+    max-width: 85vw;
+
+    background: var(--card);
+    border-radius: 0;
+
+    box-shadow: -10px 0 30px rgba(0,0,0,.35);
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 14px 0;
+
+    z-index: 1000;
+
+    transform: translateX(110%);
+    opacity: 0;
+    pointer-events: none;
+
+    transition: transform 0.3s ease, opacity 0.25s ease;
+}
+
+.menu-dropdown.show {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.menu-title {
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 10px 14px;
+    font-weight: 600;
+    font-size: 16px;
+
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.menu-close-btn {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+
+.menu-close-btn:hover {
+    background: rgba(0,0,0,0.08);
+}
+
+.menu-dropdown button {
+    background: none;
+    border: none;
+    padding: 14px;
+    text-align: left;
+    cursor: pointer;
+    color: var(--text);
+    font-size: 14px;
+
+    /* ✅ icon alignment fix */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu-dropdown button i {
+    width: 20px;
+    text-align: center;
+}
+
+.menu-dropdown button:hover {
+    background: #9699a1;
+    transform: translateX(4px);
+}
+
+.menu-dropdown button:active {
+    transform: translateX(4px) scale(0.98);
+    background: rgba(37, 99, 235, 0.18);
+}
+
+.menu-input {
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.menu-input label {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.menu-input label,
+.menu-input input {
+    background: var(--card);
+    color: var(--text);
+}
+
+.menu-input input::placeholder {
+    color: var(--text);
+    opacity: 0.6;
+}
+
+.menu-input input {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* FORMS */
+.form-box,.search-box {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    background:var(--card);
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:15px;
+}
+
+input,select {
+    padding:10px;
+    border-radius:6px;
+    border:1px solid #ccc;
+    background: var(--card);
+    color: var(--text);
+}
+
+input::placeholder {
+    color: var(--text);
+    opacity: 0.6;
+}
+
+/* ✅ FIX: In DARK MODE make ALL inputs & dropdowns WHITE */
+body.dark input,
+body.dark select {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+/* Placeholder color in dark mode */
+body.dark input::placeholder {
+    color: #6b7280 !important;
+    opacity: 1 !important;
+}
+
+/* Dropdown options text fix */
+body.dark select option {
+    background: #ffffff !important;
+    color: #111827 !important;
+}
+
+button {
+    padding:6px 12px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    color:#fff;
+}
+
+.add{background:#2563eb;}
+
+/* HIDE TABLE ALWAYS */
+.table-wrapper {
+    display: none !important;
+}
+
+/* CARDS WRAPPER */
+.cards-wrapper {
+    display: grid;
+    gap: 12px;
+}
+
+@media (min-width: 900px) {
+    .cards-wrapper {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1200px) {
+    .cards-wrapper {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .form-box,
+    .search-box {
+        flex-direction: column;
+    }
+
+    .add-player-form input,
+    .add-player-form select,
+    .add-player-form button {
+        width: 100%;
+    }
+
+    .add-player-form select {
+        margin-top: 6px;
+    }
+
+    .add-player-form button {
+        margin-top: 6px;
+    }
+}
+
+/* TEAM CARDS */
+.team-card {
+    background: #8191ab96;
+    border-radius: 12px;
+    margin-bottom: 0;
+    padding: 12px;
+
+    transform: scale(1);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    will-change: transform;
+
+    border: 2px solid transparent;
+}
+
+.team-card.full-team {
+    border: 2px solid #22c55e;
+}
+
+.team-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.18);
+}
+
+.team-card:active {
+    transform: scale(1.01);
+}
+
+.team-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.team-card-header h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.team-stats {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+.team-card-body {
+    margin-top: 10px;
+    display: none;
+}
+
+.team-card-body.show {
+    display: block;
+}
+
+.team-card-body ol {
+    padding-left: 18px;
+}
+
+.team-card-body li {
+    display: grid;
+    grid-template-columns: 1fr 110px 52px;  
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+/* player name */
+.team-card-body li .player-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* bid points fixed column */
+.team-card-body li span:nth-child(2) {
+    text-align: right;
+    font-weight: 600;
+    opacity: 0.95;
+    font-variant-numeric: tabular-nums;
+    min-width: 110px;
+    display: inline-block;
+}
+
+.table-wrapper li {
+    display: grid;
+    grid-template-columns: 1fr 90px 52px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.table-wrapper li span:nth-child(2) {
+    text-align: right;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* PROGRESS */
+.progress-container {
+    background: var(--progress-bg);
+    height: 8px;
+    border-radius: 6px;
+    margin-top: 6px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--progress-fill);
+    width: 0%;
+    transition: width 0.3s;
+}
+
+.progress-text {
+    font-size: 12px;
+    margin-top: 4px;
+    text-align: right;
+    opacity: 0.75;
+}
+
+/* TOASTS */
+#toast {
+    position:fixed;
+    top:-60px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#dc2626;
+    color:#fff;
+    padding:12px 20px;
+    border-radius:8px;
+    z-index:9999;
+    opacity:0;
+}
+
+#toast.show {
+    top:20px;
+    opacity:1;
+}
+
+#undoToast {
+    position:fixed;
+    top:-60px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#171936;
+    color:#ffffff;
+    padding:12px 18px;
+    border-radius:8px;
+    display:flex;
+    gap:10px;
+    z-index:9999;
+    opacity:0;
+    align-items: center;
+}
+
+#undoToast.show {
+    top:70px;
+    opacity:1;
+}
+
+/* ✅ ONLY UNDO BUTTON GREEN */
+#undoToast button {
+    background: #16a34a;
+    color: #ffffff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#undoToast button:hover {
+    background: #15803d;
+}
+
+#undoToast button:active {
+    transform: scale(0.98);
+}
+
+/* FOOTER */
+footer {
+    font-size: small;
+    text-align:center;
+    padding:60px;
+    opacity:.7;
+}
+
+/* =================================== */
+/* TEAM ACTION MENU (CONTEXT MENU) */
+/* =================================== */
+.team-action-menu {
+    position: fixed;
+    min-width: 180px;
+    background: var(--card);
+    color: var(--text);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    padding: 8px;
+    z-index: 99999;
+    display: none;
+}
+
+.team-action-menu button {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    text-align: left;
+    padding: 10px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+
+    /* ✅ icon + text alignment */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.team-action-menu button:hover {
+    background: rgba(37, 99, 235, 0.12);
+    transform: translateX(3px);
+}
+.team-action-menu button:active {
+    background: rgba(37, 99, 235, 0.20);
+    transform: translateX(3px) scale(0.98);
+}
+
+.team-action-menu button.danger {
+    color: #dc2626;
+}
+
+/* =================================== */
+/* EDIT TEAM MODAL */
+/* =================================== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 999999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal-box {
+    width: 720px;
+    max-width: 100%;
+    background: var(--card);
+    color: var(--text);
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    overflow: hidden;
+
+    /* ✅ IMPORTANT: prevent modal from going outside screen */
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    font-weight: 600;
+
+    /* keep header fixed */
+    flex-shrink: 0;
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.modal-content {
+    padding: 16px;
+
+    /* ✅ MAIN FIX: allow scrolling inside modal */
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+
+    /* take remaining height */
+    flex: 1;
+}
+
+.modal-label {
+    font-size: 12px;
+    opacity: 0.8;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.modal-subtitle {
+    margin-top: 14px;
+    font-weight: 600;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+#editPlayersContainer {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.player-edit-row {
+    display: grid;
+    grid-template-columns: 1fr 140px;
+    gap: 10px;
+}
+
+.player-edit-row input {
+    width: 100%;
+}
+
+.modal-save-btn {
+    margin-top: 14px;
+    width: 100%;
+    padding: 12px;
+    background: #2563eb;
+    border-radius: 12px;
+    font-weight: 600;
+
+    /* keep button visible and not squished */
+    flex-shrink: 0;
+}
+
+.arrow {
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.arrow.open {
+    transform: rotate(180deg);
+}
+
+.delete-btn {
+  background: rgb(237, 69, 69);
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.delete-btn i {
+  color: #ede4e4;
+}
+
+.delete-btn:hover {
+  background: rgba(209, 183, 183, 0.15);
+}
+body.dark .delete-btn:hover {
+  background: rgba(207, 115, 115, 0.25);
+}
+
+/* =================================== */
+/* DRAG & DROP PLAYER STYLES */
+/* =================================== */
+
+/* draggable player row */
+.player-row {
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none; /* IMPORTANT for mobile drag */
+}
+
+.player-row:active {
+    cursor: grabbing;
+}
+
+/* when dragging */
+.player-row.dragging {
+    opacity: 0.35;
+}
+
+/* highlight team card when dragging over it */
+.team-card.drag-over {
+    border-color: #22c55e !important;
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.15);
+}

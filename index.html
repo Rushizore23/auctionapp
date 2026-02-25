@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cricket Auction Tracker</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<!-- ✅ Font Awesome Icons (Web) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet" href="style.css?v=11">
+</head>
+
+<body>
+
+<header class="app-header">
+    <div class="header-left">
+        <img src="logo.png" alt="Logo" class="logo">
+        <h1>Cricket Auction Admin</h1>
+    </div>
+
+    <div class="menu-wrapper">
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+        <!-- ✅ RIGHT SLIDE MENU PANEL -->
+        <div id="menuDropdown" class="menu-dropdown">
+
+            <div class="menu-title">
+                <span>Menu</span>
+                <button class="menu-close-btn" onclick="toggleMenu()">✕</button>
+            </div>
+
+            <button id="themeToggleBtn" onclick="toggleTheme()"></button>
+
+            <!-- ✅ NEW: AUCTION NAME INPUT -->
+            <div class="menu-input">
+                <label>Auction Name</label>
+                <input type="text" id="auctionNameInput" placeholder="Eg: IPL Auction">
+            </div>
+
+            <!-- ✅ NEW: TOTAL PURSE INPUT -->
+            <div class="menu-input">
+                <label>Total Purse</label>
+                <input type="number" id="totalPurseInput" min="1">
+            </div>
+
+            <div class="menu-input">
+                <label>Max Players</label>
+                <input type="number" id="maxPlayersInput" min="1">
+            </div>
+
+            <button onclick="exportToExcel()">
+                <i class="fa-solid fa-file-export"></i>
+                Export exe Data
+            </button>
+
+            <button onclick="resetAuction()">
+                <i class="fa-solid fa-rotate-right"></i>
+                Reset All
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- ✅ AUCTION TITLE DISPLAY (BELOW HEADER) -->
+<div id="auctionTitleBar" class="auction-title-bar">
+    <span id="auctionTitleText">Auction</span>
+</div>
+
+<!-- ✅ OVERLAY (click to close menu) -->
+<div id="menuOverlay" class="menu-overlay" onclick="closeMenu()"></div>
+
+<main>
+    <div class="form-box">
+        <input id="teamNameInput" placeholder="Enter Team Name">
+        <button class="add" onclick="addTeam()">Add Team</button>
+    </div>
+
+    <div class="form-box add-player-form">
+        <input id="playerName" placeholder="Player Name">
+        <input id="playerPoints" type="number" placeholder="Bid Points">
+        <select id="teamSelect"></select>
+        <button class="add" onclick="addPlayer()">Add Player</button>
+    </div>
+
+    <div class="search-box">
+        <input id="searchInput" placeholder="Search player or team...">
+        <select id="filterTeam">
+            <option value="">All Teams</option>
+        </select>
+    </div>
+
+    <!-- ❌ Table hidden by CSS (kept for JS safety) -->
+    <div class="table-wrapper desktop-only">
+        <table>
+            <thead>
+                <tr>
+                    <th>Team</th>
+                    <th>Players</th>
+                    <th>Total</th>
+                    <th>Used Purse</th>
+                    <th>Remaining</th>
+                </tr>
+            </thead>
+            <tbody id="auctionTable"></tbody>
+        </table>
+    </div>
+
+    <!-- ✅ Cards will show in ALL screens -->
+    <div id="mobileCards" class="cards-wrapper"></div>
+</main>
+
+<div id="toast"></div>
+
+<div id="undoToast">
+    Player removed
+    <button onclick="undoDelete()">UNDO</button>
+</div>
+
+<!-- ✅ TEAM ACTION MENU (RIGHT CLICK / LONG PRESS) -->
+<div id="teamActionMenu" class="team-action-menu">
+
+    <button onclick="openEditTeamModal()">
+        <i class="fa-solid fa-pen"></i>
+        Edit Team
+    </button>
+
+    <button class="danger" onclick="deleteSelectedTeam()">
+        <i class="fa-solid fa-trash"></i>
+        Delete Team
+    </button>
+</div>
+
+<div class="tournament-section">
+  <h2>🎯 Tournament Registration</h2>
+
+  <input type="text" id="tName" placeholder="Tournament Name">
+  <input type="date" id="tDeadline">
+
+  <button onclick="createTournament()">Create Tournament</button>
+
+  <input type="text" id="generatedLink" readonly placeholder="Registration link will appear here">
+
+  <button onclick="openAdminPage()">View Registrations</button>
+</div>
+
+<!-- ✅ EDIT TEAM MODAL -->
+<div id="editTeamModal" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-title">
+            <span>Edit Team</span>
+            <button class="modal-close" onclick="closeEditTeamModal()">✕</button>
+        </div>
+
+        <div class="modal-content">
+            <label class="modal-label">Team Name</label>
+            <input id="editTeamNameInput" placeholder="Team Name">
+
+            <div class="modal-subtitle">Players</div>
+
+            <div id="editPlayersContainer"></div>
+
+            <button class="modal-save-btn" onclick="saveEditedTeam()">
+                💾 Save Changes
+            </button>
+        </div>
+    </div>
+</div>
+
+<footer>© Copyright Rushikesh Zore. All Rights Reserved</footer>
+
+<script src="script.js?v=11"></script>
+</body>
+</html>
